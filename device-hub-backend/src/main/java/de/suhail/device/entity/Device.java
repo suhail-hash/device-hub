@@ -20,11 +20,14 @@ public record Device(
 
     public Device withStatus(boolean online, Integer newInterval, Instant at) {
         Integer interval = (newInterval != null) ? newInterval : intervalSeconds;
+        Instant seen = (at != null) ? at : lastSeen;
+
         LastCommand command = lastCommand;
         if (!online && command != null && command.status() == CommandStatus.PENDING) {
             command = command.withStatus(CommandStatus.FAILED);
         }
-        return new Device(id, online, lastValue, at, interval, command);
+
+        return new Device(id, online, lastValue, seen, interval, command);
     }
 
     public Device withLastCommand(LastCommand command) {

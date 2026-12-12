@@ -35,9 +35,10 @@ public class DeviceRegistry {
         return updated;
     }
 
-    public Device statusReceived(String deviceId, boolean online, Integer intervalSeconds) {
+    public Device statusReceived(String deviceId, boolean online, Integer intervalSeconds, boolean replayed) {
+        Instant seenAt = replayed ? null : Instant.now();
         Device updated = devices.compute(deviceId,
-                (id, current) -> existingOrNew(id, current).withStatus(online, intervalSeconds, Instant.now()));
+                (id, current) -> existingOrNew(id, current).withStatus(online, intervalSeconds, seenAt));
         updates.send(updated);
         return updated;
     }
