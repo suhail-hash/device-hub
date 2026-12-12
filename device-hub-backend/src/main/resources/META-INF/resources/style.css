@@ -1,0 +1,25 @@
+body {
+    font-family: system-ui, sans-serif;
+    margin: 2rem;
+}
+
+table {
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid #ddd;
+}
+
+.online {
+    color: #1a7f37;
+    font-weight: bold;
+}
+
+.offline {
+    color: #888;
+}

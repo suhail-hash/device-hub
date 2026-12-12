@@ -1,7 +1,13 @@
 package de.suhail.device.control;
 
+import io.smallrye.reactive.messaging.annotations.Broadcast;
+import org.eclipse.microprofile.reactive.messaging.Channel;
+import org.eclipse.microprofile.reactive.messaging.Emitter;
+import org.eclipse.microprofile.reactive.messaging.OnOverflow;
+
 import de.suhail.device.entity.Device;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 
 import java.time.Instant;
 import java.util.List;
@@ -12,16 +18,26 @@ import java.util.concurrent.ConcurrentHashMap;
 @ApplicationScoped
 public class DeviceRegistry {
 
+    @Inject
+    @Channel("device-updates")
+    @Broadcast
+    @OnOverflow(OnOverflow.Strategy.DROP)
+    Emitter<Device> updates;
+
     private final Map<String, Device> devices = new ConcurrentHashMap<>();
 
     public Device measurementReceived(String deviceId, double value) {
-        return devices.compute(deviceId,
+        Device updated = devices.compute(deviceId,
                 (id, current) -> existingOrNew(id, current).withMeasurement(value, Instant.now()));
+        updates.send(updated);
+        return updated;
     }
 
     public Device statusReceived(String deviceId, boolean online) {
-        return devices.compute(deviceId,
+        Device updated = devices.compute(deviceId,
                 (id, current) -> existingOrNew(id, current).withStatus(online, Instant.now()));
+        updates.send(updated);
+        return updated;
     }
 
     private Device existingOrNew(String id, Device current) {

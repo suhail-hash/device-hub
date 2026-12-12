@@ -5,6 +5,7 @@ import tools.jackson.core.JacksonException;
 import de.suhail.device.boundary.dto.MeasurementMessage;
 import de.suhail.device.boundary.dto.StatusMessage;
 import de.suhail.device.control.DeviceRegistry;
+import de.suhail.device.entity.Device;
 import io.quarkus.logging.Log;
 import io.smallrye.reactive.messaging.mqtt.ReceivingMqttMessageMetadata;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -29,7 +30,8 @@ public class MqttGateway {
                 Log.warnf("Measurement from %s has no value", deviceId);
                 return;
             }
-            Log.infof("Updated: %s", registry.measurementReceived(deviceId, message.value()));
+            Device updated = registry.measurementReceived(deviceId, message.value());
+            Log.infof("Updated: %s", updated);
         } catch (JacksonException e) {
             Log.warnf("Invalid measurement JSON from %s", deviceId);
         }
@@ -44,7 +46,8 @@ public class MqttGateway {
                 Log.warnf("Status from %s has no online field", deviceId);
                 return;
             }
-            Log.infof("Updated: %s", registry.statusReceived(deviceId, message.online()));
+            Device updated = registry.statusReceived(deviceId, message.online());
+            Log.infof("Updated: %s", updated); 
         } catch (JacksonException e) {
             Log.warnf("Invalid status JSON from %s", deviceId);
         }
