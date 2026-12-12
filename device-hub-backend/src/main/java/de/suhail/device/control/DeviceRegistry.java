@@ -33,9 +33,9 @@ public class DeviceRegistry {
         return updated;
     }
 
-    public Device statusReceived(String deviceId, boolean online) {
+    public Device statusReceived(String deviceId, boolean online, Integer intervalSeconds) {
         Device updated = devices.compute(deviceId,
-                (id, current) -> existingOrNew(id, current).withStatus(online, Instant.now()));
+                (id, current) -> existingOrNew(id, current).withStatus(online, intervalSeconds, Instant.now()));
         updates.send(updated);
         return updated;
     }

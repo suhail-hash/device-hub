@@ -1,3 +1,3 @@
-package de.suhail.simulator;
+package de.suhail.simulator.dto;
 
 public record MeasurementMessage(double value) {}

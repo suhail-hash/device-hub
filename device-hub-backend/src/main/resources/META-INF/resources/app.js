@@ -47,6 +47,8 @@ function render() {
 
         const seen = device.lastSeen === null ? "–" : new Date(device.lastSeen).toLocaleTimeString();
         row.appendChild(cell(seen));
+        const interval = device.intervalSeconds === null ? "–" : device.intervalSeconds + " s";
+        row.appendChild(cell(interval));
 
         tbody.appendChild(row);
     }

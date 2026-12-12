@@ -46,7 +46,7 @@ public class MqttGateway {
                 Log.warnf("Status from %s has no online field", deviceId);
                 return;
             }
-            Device updated = registry.statusReceived(deviceId, message.online());
+            Device updated = registry.statusReceived(deviceId, message.online(), message.intervalSeconds());
             Log.infof("Updated: %s", updated); 
         } catch (JacksonException e) {
             Log.warnf("Invalid status JSON from %s", deviceId);
