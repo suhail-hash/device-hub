@@ -5,7 +5,9 @@ import org.eclipse.microprofile.reactive.messaging.Channel;
 import org.eclipse.microprofile.reactive.messaging.Emitter;
 import org.eclipse.microprofile.reactive.messaging.OnOverflow;
 
+import de.suhail.device.entity.CommandStatus;
 import de.suhail.device.entity.Device;
+import de.suhail.device.entity.LastCommand;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
@@ -53,5 +55,28 @@ public class DeviceRegistry {
 
     public Optional<Device> find(String deviceId) {
         return Optional.ofNullable(devices.get(deviceId));
+    }
+
+    public Device commandSent(String deviceId, String commandId, int requestedInterval) {
+        Device updated = devices.compute(deviceId,
+                (id, current) -> existingOrNew(id, current)
+                        .withLastCommand(LastCommand.sent(commandId, requestedInterval)));
+        updates.send(updated);
+        return updated;
+    }
+
+    public Device ackReceived(String deviceId, String commandId, CommandStatus result) {
+        Device updated = devices.compute(deviceId,
+                (id, current) -> applyAck(existingOrNew(id, current), commandId, result));
+        updates.send(updated);
+        return updated;
+    }
+
+    private Device applyAck(Device device, String commandId, CommandStatus result) {
+        LastCommand command = device.lastCommand();
+        if (command == null || !command.commandId().equals(commandId)) {
+            return device;
+        }
+        return device.withLastCommand(command.withStatus(result));
     }
 }
