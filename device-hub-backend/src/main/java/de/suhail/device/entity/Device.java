@@ -10,7 +10,7 @@ public record Device(
         Integer intervalSeconds,
         LastCommand lastCommand) {
 
-    public static Device unknown(String id) {
+    public static Device unknown(String id) { //first device message
         return new Device(id, false, null, null, null, null);
     }
 
