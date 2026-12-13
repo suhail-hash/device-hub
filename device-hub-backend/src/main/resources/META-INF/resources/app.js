@@ -14,6 +14,7 @@ function startStream() {
 
     stream.onopen = function () {
         document.getElementById("connection").textContent = "Live";
+        document.getElementById("connection").className = "live";
         document.getElementById("device-table").classList.remove("stale");
         if (disconnected) {
             disconnected = false;
@@ -28,6 +29,7 @@ function startStream() {
     stream.onerror = function () {
         disconnected = true;
         document.getElementById("connection").textContent = "Connection lost, data may be outdated. Reconnecting…";
+        document.getElementById("connection").className = "lost";
         document.getElementById("device-table").classList.add("stale");
     };
 }
@@ -45,6 +47,7 @@ function updateRow(device) {
     row.seen.textContent = device.lastSeen === null ? "–" : new Date(device.lastSeen).toLocaleTimeString();
     row.interval.textContent = device.intervalSeconds === null ? "–" : device.intervalSeconds + " s";
     row.command.textContent = describeCommand(device.lastCommand);
+    row.command.className = device.lastCommand === null ? "" : "command-" + device.lastCommand.status.toLowerCase();
     row.button.disabled = !device.online;
 }
 

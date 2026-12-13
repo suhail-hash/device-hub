@@ -1,26 +1,116 @@
+:root {
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --text: #1f2933;
+    --muted: #6b7785;
+    --border: #e3e8ee;
+    --accent: #2563eb;
+    --ok: #15803d;
+    --off: #6b7280;
+    --warn: #b45309;
+    --error: #b91c1c;
+}
+
 body {
-    font-family: system-ui, sans-serif;
-    margin: 2rem;
+    margin: 0;
+    padding: 2rem;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, "Segoe UI", sans-serif;
 }
 
-table {
+h1 {
+    margin: 0 0 0.25rem;
+    font-size: 1.6rem;
+}
+
+#connection {
+    margin: 0 0 1.5rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+#connection.live { color: var(--ok); }
+#connection.lost { color: var(--warn); }
+
+#device-table {
+    width: 100%;
+    max-width: 1100px;
     border-collapse: collapse;
-    min-width: 600px;
+    background: var(--card);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    transition: opacity 0.3s;
 }
 
-th,
-td {
+th {
     text-align: left;
-    padding: 0.5rem 1rem;
-    border-bottom: 1px solid #ddd;
+    padding: 0.75rem 1rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
 }
 
-.online {
-    color: #1a7f37;
-    font-weight: bold;
+td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
 }
 
-.offline {
-    color: #888;
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #f9fafb; }
+
+td.online { color: var(--ok); font-weight: 600; }
+td.offline { color: var(--off); }
+
+td.online::before,
+td.offline::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 0.5rem;
+    border-radius: 50%;
+    background: currentColor;
 }
+
+.command-applied { color: var(--ok); }
+.command-pending { color: var(--warn); }
+.command-rejected,
+.command-failed { color: var(--error); }
+
+input[type="number"] {
+    width: 5rem;
+    margin-right: 0.5rem;
+    padding: 0.35rem 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font: inherit;
+}
+
+button {
+    padding: 0.4rem 0.9rem;
+    border: none;
+    border-radius: 6px;
+    background: var(--accent);
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover { background: #1d4ed8; }
+
+button:disabled {
+    background: #cbd5e1;
+    cursor: not-allowed;
+}
+
+#message {
+    min-height: 1.2em;
+    margin-top: 1rem;
+    color: var(--error);
+}
+
 .stale { opacity: 0.4; }
