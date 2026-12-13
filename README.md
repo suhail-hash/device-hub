@@ -1,6 +1,6 @@
 # Device-Hub
 
-Kleiner Device-Hub auf Basis von MQTT: Simulierte Geräte halten eine dauerhafte Verbindung zum Broker, senden regelmäßig Messwerte und ihren Status und können vom Backend Befehle empfangen (Messintervall ändern). Eine Weboberfläche zeigt alle Geräte live an.
+Kleiner Device-Hub auf Basis von MQTT: Simulierte Geräte halten eine dauerhafte Verbindung zum Broker, senden regelmäßig Messwerte und ihren Status und können vom Backend Befehle empfangen. Eine Weboberfläche zeigt alle Geräte live an.
 
 ```mermaid
 flowchart LR
