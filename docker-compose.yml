@@ -6,6 +6,13 @@ services:
     volumes:
       - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
       - mosquitto-data:/mosquitto/data
-
+  backend:
+    build: ./device-hub-backend
+    ports:
+      - "8080:8080"
+    environment:
+      MQTT_HOST: mosquitto
+    depends_on:
+      - mosquitto
 volumes:
   mosquitto-data:
