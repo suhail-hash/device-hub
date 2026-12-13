@@ -14,5 +14,32 @@ services:
       MQTT_HOST: mosquitto
     depends_on:
       - mosquitto
+
+  sensor-1:
+    build: ./device-hub-simulator
+    environment:
+      DEVICE_ID: sensor-1
+      MQTT_HOST: mosquitto
+    depends_on:
+      - mosquitto
+    restart: on-failure
+
+  sensor-2:
+    build: ./device-hub-simulator
+    environment:
+      DEVICE_ID: sensor-2
+      MQTT_HOST: mosquitto
+    depends_on:
+      - mosquitto
+    restart: on-failure
+
+  sensor-3:
+    build: ./device-hub-simulator
+    environment:
+      DEVICE_ID: sensor-3
+      MQTT_HOST: mosquitto
+    depends_on:
+      - mosquitto
+    restart: on-failure
 volumes:
   mosquitto-data:
